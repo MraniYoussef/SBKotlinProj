@@ -1,0 +1,30 @@
+<th:block th:fragment="table">
+    <table>
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Vendor</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.title}"></td>
+            <td th:text="${p.price}"></td>
+            <td th:text="${p.vendor}"></td>
+            <td>
+                <a th:href="@{/products/update/{id}(id=${p.id})}" class="wa-btn">Update</a>
+            </td>
+            <td>
+                <button
+                        th:attr="hx-delete=@{/delete/{id}(id=${p.id})}"
+                        hx-target="closest tr"
+                        hx-swap="outerHTML">
+                    Delete
+                </button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
